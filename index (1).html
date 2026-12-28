@@ -1,0 +1,45 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operação 1 Euro</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;800&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#d4af37}*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font:16px/1.6 Manrope,sans-serif}
+main{max-width:640px;margin:auto;padding:24px 20px 60px}header{display:flex;justify-content:space-between;color:var(--g)}
+h1,h2,.n{font-family:'Bodoni Moda',serif}h1{font-size:clamp(2.4rem,11vw,4.2rem);line-height:1.02;margin:56px 0 16px}
+h2{margin:0 0 12px}section{border-top:1px solid #4a3d12;padding:36px 0}.n{font-size:clamp(3.2rem,17vw,6rem);color:var(--g);line-height:1.1}
+.bar{height:4px;background:#222}.bar i{display:block;height:100%;width:0;background:var(--g)}
+button,input,select{font:inherit;padding:14px;border:1px solid var(--g);background:#000;color:#fff;width:100%;margin-top:10px}
+button{cursor:pointer;font-weight:700}.p{background:var(--g);color:#000}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}header button{width:auto;margin:0;padding:4px 14px}
+.s{display:flex;gap:8px}summary{cursor:pointer;padding:10px 0}label input{width:auto;margin-right:8px}small{color:#bbb}
+</style></head><body><main>
+<header><b>1 €</b><button id="lang">EN</button></header>
+<h1 data-k="title"></h1><p data-k="sub"></p>
+<section><div class="n" id="total">—</div><p><small id="detail"></small></p><div class="bar" role="progressbar" id="bar"><i></i></div><p><small data-k="goal"></small></p>
+<button class="p" id="pay" disabled data-k="pay"></button><p id="msg" role="status"></p><p data-k="use"></p></section>
+<section><h2 data-k="share"></h2><div class="s"><button id="wa">WhatsApp</button><button data-s="https://www.tiktok.com/">TikTok</button><button data-s="https://www.instagram.com/">Instagram</button></div></section>
+<section><h2 data-k="news"></h2><div id="news"></div></section>
+<section><h2>FAQ</h2><div id="faq"></div></section>
+<section><details><summary data-k="ptitle"></summary><p data-k="ptext"></p></details></section>
+</main><script>
+const T={pt:{ptitle:'Política de privacidade',ptext:'Responsável: Matias Dekens, operacao1euro@gmail.com. Pagamentos: são feitos no Revolut, que trata os teus dados segundo a política dele; o responsável vê os dados que o Revolut lhe mostrar, como o teu nome, e usa-os só para confirmar e registar o valor e cumprir obrigações legais. No site fica apenas uma referência e o valor. Dados técnicos: o GitHub (alojamento) e o Google Fonts podem receber o teu endereço IP, para mostrar e proteger o site. Os registos financeiros são guardados pelo prazo exigido por lei. Podes pedir acesso, correção ou eliminação, retirar o consentimento e apresentar queixa à CNPD (cnpd.pt).',manual:'Atualizado manualmente pelo criador, só com dinheiro já recebido.',title:'UM MILHÃO DE PESSOAS. UM EURO CADA.',sub:'Uma experiência social completamente absurda. Vamos descobrir até onde conseguimos chegar.',goal:'Objetivo: 1 000 000 €',pay:'Contribuir',use:'O dinheiro é para uso pessoal do criador. Não é caridade, investimento nem sorteio. Não recebes nada em troca.',share:'Partilhar',news:'Atualizações',none:'Ainda não há atualizações.',mail:'Receber novidades',consent:'Aceito receber emails sobre esta campanha.',join:'Subscrever',leave:'Cancelar subscrição',check:'Confirma a subscrição no teu email.',left:'Pedido de cancelamento registado.',err:'Não foi possível. Tenta mais tarde.',thanks:'Obrigado. O contador só muda quando o pagamento é confirmado.',closed:'Os pagamentos ainda não estão abertos.',test:'MODO DE TESTE: não é dinheiro real.',copied:'Link copiado. Cola-o na aplicação.',net:'Recebido após taxas. Valor bruto: ',faq:[['Para onde vai o dinheiro?','Para uso pessoal do criador.'],['Quem é o criador?','Matias Dekens.'],['O contador é real?','É atualizado à mão pelo criador depois de o dinheiro chegar. Não há verificação automática.'],['Há reembolsos?','Pede-o através do contacto abaixo.'],['Que dados guardam?','Vê a política de privacidade no fim da página.']]},
+en:{ptitle:'Privacy policy',ptext:'Controller: Matias Dekens, operacao1euro@gmail.com. Payments are made on Revolut, which handles your data under its own policy; the controller sees what Revolut shows, such as your name, and uses it only to confirm and record the amount and meet legal duties. The site keeps only a reference and the amount. Technical data: GitHub (hosting) and Google Fonts may receive your IP address to deliver and protect the site. Financial records are kept for as long as the law requires. You can ask for access, correction or deletion, withdraw consent and complain to the Portuguese data authority (cnpd.pt).',manual:'Updated manually by the creator, only with money already received.',title:'ONE MILLION PEOPLE. ONE EURO EACH.',sub:'A completely absurd social experiment. Let’s find out how far we can get.',goal:'Goal: €1,000,000',pay:'Contribute',use:'The money is for the creator’s personal use. This is not charity, an investment or a raffle. You get nothing in return.',share:'Share',news:'Updates',none:'No updates yet.',mail:'Get news',consent:'I agree to receive emails about this campaign.',join:'Subscribe',leave:'Unsubscribe',check:'Confirm your subscription by email.',left:'Unsubscribe request received.',err:'That didn’t work. Try again later.',thanks:'Thank you. The counter only changes once payment is confirmed.',closed:'Payments are not open yet.',test:'TEST MODE: this is not real money.',copied:'Link copied. Paste it in the app.',net:'Received after fees. Gross: ',faq:[['Where does the money go?','To the creator’s personal use.'],['Who is the creator?','Matias Dekens.'],['Is the counter real?','The creator updates it by hand after the money arrives. There is no automatic verification.'],['Are there refunds?','Ask through the contact below.'],['What data is kept?','See the privacy policy at the bottom of the page.']]}};
+const $=i=>document.getElementById(i);let L=navigator.language.startsWith('pt')?'pt':'en',S;
+const eur=c=>new Intl.NumberFormat(L,{style:'currency',currency:'EUR'}).format(c/100);
+function el(tag,text,parent){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+function draw(){const t=T[L];document.documentElement.lang=L;$('lang').textContent=L=='pt'?'EN':'PT';
+document.querySelectorAll('[data-k]').forEach(e=>e.textContent=t[e.dataset.k]);
+$('faq').replaceChildren();t.faq.forEach(([q,a])=>{const d=el('details','',$('faq'));el('summary',q,d);el('p',a,d)});
+$('news').replaceChildren();if(!S)return;
+el('p','operacao1euro@gmail.com',$('faq'));
+S.updates.forEach(u=>el('p',new Date(u.at).toLocaleDateString(L)+': '+u[L],$('news')));if(!S.updates.length)el('p',t.none,$('news'));
+$('total').textContent=eur(S.total);$('detail').textContent=t.manual;
+const pc=Math.min(100,Math.max(0,S.total/1e6));$('bar').firstChild.style.width=pc+'%';$('bar').setAttribute('aria-valuenow',pc);
+$('pay').disabled=!S.pay;if(!S.pay)$('msg').textContent=t.closed}
+$('lang').onclick=()=>{L=L=='pt'?'en':'pt';draw()};
+$('pay').onclick=()=>location=S.link;
+const link=location.href.split(/[?#]/)[0];
+$('wa').onclick=()=>open('https://wa.me/?text='+encodeURIComponent(T[L].title+' '+link));
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{if(navigator.share)return navigator.share({title:T[L].title,url:link}).catch(()=>{});await navigator.clipboard.writeText(link);alert(T[L].copied);open(b.dataset.s)});
+const load=()=>fetch('dados.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{S={pay:d.abertos,link:'https://revolut.me/matias_dekens',updates:d.atualizacoes,total:d.contribuicoes.reduce((n,c)=>n+Math.round(c.eur*100),0)};draw()}).catch(()=>{});
+draw();load();setInterval(load,30000);
+</script></body></html>
